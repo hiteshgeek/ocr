@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Text Extractor - OCR Tool</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">📄</div>
+        <div class="header-content">
+          <h1>Image Text Extractor</h1>
+          <p>Powered by Advanced OCR Technology</p>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <span>📤</span>
+                Upload Image
+              </h2>
+            </div>
+
+            <div id="uploadArea">
+              <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">🖼️</div>
+                <h3>Drop your image here</h3>
+                <p>or click to browse</p>
+                <p style="margin-top: 10px; font-size: 12px; color: #999">
+                  Supports: JPG, PNG, GIF, BMP, WEBP
+                </p>
+              </div>
+            </div>
+
+            <div id="imagePreview" style="display: none">
+              <div class="image-preview">
+                <img id="previewImg" src="" alt="Preview" />
+                <button class="remove-btn" id="removeBtn">×</button>
+              </div>
+            </div>
+
+            <div id="processingArea" style="display: none">
+              <div class="processing">
+                <div class="spinner"></div>
+                <p id="processingText">Extracting text from image...</p>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressPercent" class="progress-percent">0%</p>
+              </div>
+            </div>
+
+            <div id="errorArea"></div>
+
+            <input type="file" id="fileInput" accept="image/*" />
+          </div>
+
+          <div class="features-card" style="margin-top: 30px">
+            <h3>✨ Features</h3>
+            <ul class="feature-list">
+              <li>Advanced OCR technology with high accuracy</li>
+              <li>Support for multiple image formats</li>
+              <li>Enhanced table and structured data recognition</li>
+              <li>Real-time progress tracking</li>
+              <li>Instant copy and download options</li>
+              <li>100% client-side processing for privacy</li>
+            </ul>
+          </div>
+
+          <div class="tips-card" style="margin-top: 20px">
+            <h3>💡 Tips for Better Results</h3>
+            <ul class="feature-list">
+              <li>Use high-resolution, clear images</li>
+              <li>Ensure good lighting and contrast</li>
+              <li>Avoid blurry or tilted images</li>
+              <li>For tables, ensure clear borders and spacing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <span>📝</span>
+                Extracted Text
+              </h2>
+              <div class="btn-group" id="actionButtons" style="display: none">
+                <button class="btn btn-primary" id="copyBtn">
+                  <span>📋</span>
+                  Copy
+                </button>
+                <button class="btn btn-secondary" id="downloadBtn">
+                  <span>💾</span>
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <div id="textOutput">
+              <div class="empty-state">
+                <div class="empty-state-icon">📄</div>
+                <h3>No text extracted yet</h3>
+                <p>Upload an image to get started</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            id="statsCard"
+            style="margin-top: 30px; display: none"
+          >
+            <h3 style="margin-bottom: 15px; font-size: 20px; color: #333">
+              📊 Statistics
+            </h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value" id="wordCount">0</div>
+                <div class="stat-label">Words</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="charCount">0</div>
+                <div class="stat-label">Characters</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="lineCount">0</div>
+                <div class="stat-label">Lines</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card info-card" style="margin-top: 30px">
+            <h3 style="margin-bottom: 15px; font-size: 18px; color: #333">
+              ℹ️ About OCR Accuracy
+            </h3>
+            <p style="font-size: 14px; line-height: 1.6; color: #666">
+              OCR accuracy depends on image quality, text clarity, and
+              formatting complexity. For tables and structured data, ensure
+              clear borders and good contrast for best results. Processing may
+              take longer for complex documents.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>Extract text from images instantly with advanced OCR technology</p>
+        <p style="margin-top: 10px; font-size: 12px; opacity: 0.8">
+          All processing happens locally in your browser - your images never
+          leave your device
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
